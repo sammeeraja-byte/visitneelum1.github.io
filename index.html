@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visit Neelum — Stay in Paradise</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a2e1a;
+    --pine: #2d4a2d;
+    --sage: #5c7c5c;
+    --mist: #a8c4a8;
+    --snow: #f5f2ee;
+    --cream: #ede8e0;
+    --river: #4a7c8e;
+    --gold: #c8a96e;
+    --gold-light: #e8d5a8;
+    --text-dark: #1a1a14;
+    --text-mid: #3d3d30;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--snow);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(26,46,26,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(200,169,110,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 300; letter-spacing: 0.05em;
+    color: var(--gold-light);
+  }
+  .nav-logo span { font-style: italic; color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Jost', sans-serif; font-size: 0.78rem;
+    font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--mist); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-book {
+    background: var(--gold); color: var(--forest);
+    border: none; padding: 0.6rem 1.6rem;
+    font-family: 'Jost', sans-serif; font-size: 0.75rem;
+    font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.3s;
+  }
+  .nav-book:hover { background: var(--gold-light); }
+
+  /* ─── HERO ─── */
+  .hero {
+    height: 100vh; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    
+    background: linear-gradient(175deg, 
+      #040d08 0%, #0a1f10 15%, #0f2a18 28%, 
+      #1a3a22 42%, #2d5535 55%, #1a4028 68%, 
+      #0f2a20 80%, #0a1f18 100%);
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(5,15,5,0.75) 0%, rgba(10,25,15,0.5) 50%, rgba(5,18,25,0.68) 100%);
+  }
+  /* Mountain silhouette SVG overlay */
+  .hero-mountains {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 55%;
+  }
+  .hero-mountains svg { width: 100%; height: 100%; }
+  /* Stars */
+  .hero-stars {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .star {
+    position: absolute; border-radius: 50%;
+    background: white; animation: twinkle var(--d) ease-in-out infinite alternate;
+    opacity: var(--o);
+  }
+  @keyframes twinkle { to { opacity: 0.1; transform: scale(0.5); } }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 2rem;
+    animation: fadeUp 1.2s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 1.2rem;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 8vw, 7rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--snow);
+    margin-bottom: 0.3rem;
+  }
+  .hero-title em {
+    display: block; font-style: italic;
+    color: var(--gold-light); font-weight: 300;
+  }
+  .hero-subtitle {
+    font-size: 1rem; color: var(--mist); font-weight: 300;
+    letter-spacing: 0.08em; margin: 1.5rem auto 2.5rem;
+    max-width: 480px; line-height: 1.7;
+  }
+  .hero-cta {
+    display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--forest);
+    padding: 0.9rem 2.4rem; border: none;
+    font-family: 'Jost', sans-serif; font-size: 0.78rem;
+    font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--snow);
+    padding: 0.9rem 2.4rem;
+    border: 1px solid rgba(245,242,238,0.4);
+    font-family: 'Jost', sans-serif; font-size: 0.78rem;
+    font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    color: var(--mist); font-size: 0.65rem; letter-spacing: 0.2em;
+    text-transform: uppercase; animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-6px); } }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  /* ─── INTRO BAND ─── */
+  .intro-band {
+    background: var(--forest); padding: 4rem;
+    display: flex; align-items: center; justify-content: center; gap: 4rem;
+    flex-wrap: wrap;
+  }
+  .intro-stat {
+    text-align: center;
+  }
+  .intro-stat .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; color: var(--gold);
+    line-height: 1;
+  }
+  .intro-stat .label {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--mist); margin-top: 0.4rem;
+  }
+  .intro-divider {
+    width: 1px; height: 60px; background: rgba(200,169,110,0.3);
+  }
+
+  /* ─── ABOUT ─── */
+  .about {
+    padding: 8rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center; max-width: 1200px; margin: 0 auto;
+  }
+  .about-label {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--sage); font-weight: 600; margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 300;
+    line-height: 1.15; color: var(--forest);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--sage); }
+  .about-text p {
+    font-size: 1rem; line-height: 1.85; color: var(--text-mid);
+    font-weight: 300; margin-bottom: 1.2rem;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-frame {
+    aspect-ratio: 3/4;
+    
+    background: linear-gradient(160deg, #0f2a18 0%, #1a3a22 40%, #2d5535 70%, #1a4028 100%);
+    position: relative; overflow: hidden;
+  }
+  .about-img-frame::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,25,10,0.75) 0%, rgba(10,25,10,0.2) 60%, transparent 100%);
+    z-index: 1;
+  }
+  .about-img-overlay { z-index: 2; }
+  .about-img-overlay {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 2rem;
+    text-align: center;
+  }
+  .valley-icon {
+    font-size: 5rem; margin-bottom: 1rem;
+    filter: drop-shadow(0 0 20px rgba(200,169,110,0.3));
+  }
+  .valley-caption {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-style: italic; color: var(--gold-light);
+    line-height: 1.3;
+  }
+  .about-accent {
+    position: absolute; top: -1.5rem; right: -1.5rem;
+    width: 80px; height: 80px;
+    border: 1px solid var(--gold); opacity: 0.5;
+  }
+  .about-accent2 {
+    position: absolute; bottom: -1.5rem; left: -1.5rem;
+    width: 50px; height: 50px;
+    background: var(--gold); opacity: 0.15;
+  }
+
+  /* ─── PROPERTIES ─── */
+  .properties { background: var(--cream); padding: 7rem 4rem; }
+  .properties-header {
+    text-align: center; margin-bottom: 5rem;
+  }
+  .properties-label {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--sage); font-weight: 600; margin-bottom: 1rem;
+  }
+  .properties-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; max-width: 1200px; margin: 0 auto;
+  }
+  .property-card {
+    background: var(--snow);
+    transition: transform 0.4s, box-shadow 0.4s;
+    cursor: pointer;
+  }
+  .property-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(26,46,26,0.15); }
+  .property-card.coming-soon { opacity: 0.85; }
+  .property-img {
+    height: 280px; position: relative; overflow: hidden;
+  }
+  .property-img-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .property-card:hover .property-img-bg { transform: scale(1.05); }
+
+  /* Individual property gradients + patterns */
+  .sharda-bg {
+    
+    background-size: cover; background-position: center;
+  }
+  .keran-bg {
+    
+    background-size: cover; background-position: center;
+  }
+  .heights-bg {
+    
+    background-size: cover; background-position: center;
+  }
+  .property-img-scene {
+    position: absolute; inset: 0; display: flex; align-items: flex-end;
+    padding: 1.5rem;
+  }
+  .scene-art {
+    width: 100%; display: flex; justify-content: center; align-items: flex-end;
+    font-size: 4rem; padding-bottom: 0.5rem;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+  }
+  .property-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--gold); color: var(--forest);
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+  }
+  .badge-coming {
+    background: rgba(245,242,238,0.2);
+    color: var(--snow);
+    border: 1px solid rgba(245,242,238,0.4);
+  }
+  .property-body { padding: 2rem; }
+  .property-location {
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;
+  }
+  .property-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 400; color: var(--forest);
+    margin-bottom: 0.8rem; line-height: 1.15;
+  }
+  .property-desc {
+    font-size: 0.88rem; line-height: 1.75; color: var(--text-mid);
+    font-weight: 300; margin-bottom: 1.5rem;
+  }
+  .property-features {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;
+  }
+  .feature-tag {
+    background: var(--cream); font-size: 0.65rem;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage);
+    padding: 0.3rem 0.7rem; font-weight: 500;
+  }
+  .property-link {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--forest); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border-bottom: 1px solid var(--forest); padding-bottom: 0.1rem;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .property-link:hover { color: var(--gold); border-color: var(--gold); }
+  .property-link-coming {
+    color: var(--mist); border-bottom: 1px dashed var(--mist);
+    cursor: not-allowed;
+  }
+  .property-link-coming:hover { color: var(--mist); border-color: var(--mist); }
+
+  /* ─── VALLEY SECTION ─── */
+  .valley-section {
+    background: var(--forest); padding: 8rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .valley-section::before {
+    content: 'NEELUM';
+    position: absolute; right: -2rem; top: 50%; transform: translateY(-50%) rotate(90deg);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12rem; font-weight: 300;
+    color: rgba(255,255,255,0.03); white-space: nowrap;
+    pointer-events: none;
+  }
+  .valley-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .valley-text .about-label { color: var(--gold); }
+  .valley-text .section-title { color: var(--snow); }
+  .valley-text .section-title em { color: var(--gold-light); }
+  .valley-text p { font-size: 0.95rem; line-height: 1.9; color: var(--mist); font-weight: 300; margin-bottom: 1.2rem; }
+  .valley-highlights {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  }
+  .valley-highlight {
+    border-left: 2px solid var(--gold);
+    padding-left: 1.2rem;
+  }
+  .valley-highlight .v-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+  .valley-highlight h4 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+    color: var(--gold-light); font-weight: 400; margin-bottom: 0.3rem;
+  }
+  .valley-highlight p { font-size: 0.8rem; color: var(--sage); margin: 0; line-height: 1.5; }
+
+  /* ─── CONTACT ─── */
+  .contact { padding: 8rem 4rem; background: var(--snow); }
+  .contact-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+  .contact-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; margin-top: 4rem;
+  }
+  .contact-card {
+    padding: 2.5rem 2rem; border: 1px solid rgba(26,46,26,0.1);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .contact-card:hover { border-color: var(--gold); background: var(--cream); }
+  .contact-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .contact-card h4 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.2rem;
+    color: var(--forest); font-weight: 400; margin-bottom: 0.5rem;
+  }
+  .contact-card p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.6; }
+  .contact-card a { color: var(--sage); text-decoration: none; }
+  .contact-card a:hover { color: var(--gold); }
+
+  /* ─── BOOKING CTA ─── */
+  .booking-cta {
+    background: linear-gradient(135deg, var(--forest), var(--pine));
+    padding: 6rem 4rem; text-align: center; position: relative; overflow: hidden;
+  }
+  .booking-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='1' fill='rgba(200,169,110,0.15)'/%3E%3C/svg%3E") repeat;
+  }
+  .booking-cta > * { position: relative; }
+  .booking-cta .section-title { color: var(--snow); margin-bottom: 1rem; }
+  .booking-cta p { color: var(--mist); font-size: 1rem; font-weight: 300; margin-bottom: 2.5rem; }
+  .booking-form-inline {
+    display: flex; gap: 0; max-width: 640px; margin: 0 auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  }
+  .booking-form-inline input {
+    flex: 1; padding: 1rem 1.5rem;
+    border: none; outline: none;
+    font-family: 'Jost', sans-serif; font-size: 0.85rem;
+    background: var(--snow); color: var(--text-dark);
+  }
+  .booking-form-inline select {
+    padding: 1rem 1.5rem; border: none; border-left: 1px solid var(--cream);
+    outline: none; font-family: 'Jost', sans-serif; font-size: 0.85rem;
+    background: var(--snow); color: var(--text-dark); cursor: pointer;
+  }
+  .booking-form-inline .btn-primary { white-space: nowrap; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0d1a0d; padding: 4rem;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; max-width: 100%;
+  }
+  .footer-brand .nav-logo { display: block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.85rem; color: rgba(168,196,168,0.6); line-height: 1.7; font-weight: 300; }
+  footer h5 {
+    font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 1.2rem;
+  }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 0.6rem; }
+  footer ul a { font-size: 0.85rem; color: rgba(168,196,168,0.6); text-decoration: none; transition: color 0.3s; }
+  footer ul a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    background: #0a150a; padding: 1.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(200,169,110,0.1);
+  }
+  .footer-bottom p { font-size: 0.78rem; color: rgba(168,196,168,0.4); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    .about { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+    .properties-grid { grid-template-columns: 1fr; }
+    .valley-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr 1fr; padding: 3rem 2rem; }
+    .booking-form-inline { flex-direction: column; }
+    .properties { padding: 5rem 2rem; }
+    .valley-section { padding: 5rem 2rem; }
+    .contact { padding: 5rem 2rem; }
+    .booking-cta { padding: 5rem 2rem; }
+    .intro-band { padding: 3rem 2rem; gap: 2rem; }
+    .intro-divider { display: none; }
+  }
+
+  /* ─── GALLERY ─── */
+  .gallery { padding: 7rem 4rem; background: var(--snow); }
+  .gallery-header { text-align: center; margin-bottom: 3.5rem; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 260px 260px;
+    gap: 0.8rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .gallery-item {
+    overflow: hidden; position: relative; cursor: pointer;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+    display: block;
+  }
+  .gallery-item:hover img { transform: scale(1.08); }
+  .gallery-item::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(26,46,26,0);
+    transition: background 0.3s;
+  }
+  .gallery-item:hover::after { background: rgba(26,46,26,0.2); }
+  .gallery-item.large { grid-column: span 2; grid-row: span 2; }
+  .gallery-item.tall { grid-row: span 2; }
+  .gallery-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(10,20,10,0.8), transparent);
+    padding: 1.5rem 1rem 0.8rem;
+    color: var(--gold-light);
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    z-index: 2; opacity: 0; transition: opacity 0.3s;
+  }
+  .gallery-item:hover .gallery-caption { opacity: 1; }
+  @media (max-width: 900px) {
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+    }
+    .gallery-item.large { grid-column: span 2; }
+    .gallery-item.tall { grid-row: span 1; }
+    .gallery { padding: 5rem 2rem; }
+  }
+
+
+  .gallery-scene {
+    position: absolute; inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .gallery-item:hover .gallery-scene { transform: scale(1.05); }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Visit <span>Neelum</span></div>
+  <ul class="nav-links">
+    <li><a href="#properties">Properties</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#valley">The Valley</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Stars -->
+  <div class="hero-stars" id="stars"></div>
+
+  <!-- Mountain SVG -->
+  <div class="hero-mountains">
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Back mountains -->
+      <polygon points="0,400 200,120 400,260 600,80 800,200 1000,60 1200,180 1440,100 1440,400" fill="rgba(26,48,32,0.6)"/>
+      <!-- Mid mountains -->
+      <polygon points="0,400 150,200 320,300 500,150 700,280 850,130 1050,260 1250,160 1440,220 1440,400" fill="rgba(26,46,26,0.8)"/>
+      <!-- Front hills -->
+      <polygon points="0,400 100,310 300,350 500,290 700,340 900,280 1100,330 1300,300 1440,320 1440,400" fill="rgba(18,36,20,0.95)"/>
+      <!-- Snow caps -->
+      <polygon points="200,120 220,145 180,145" fill="rgba(245,242,238,0.6)"/>
+      <polygon points="600,80 625,115 575,115" fill="rgba(245,242,238,0.7)"/>
+      <polygon points="1000,60 1030,100 970,100" fill="rgba(245,242,238,0.65)"/>
+      <!-- River reflection -->
+      <path d="M0,380 Q360,365 720,375 Q1080,385 1440,370 L1440,400 L0,400 Z" fill="rgba(74,124,142,0.2)"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">📍 Neelum Valley, Azad Kashmir, Pakistan</p>
+    <h1 class="hero-title">
+      Where Mountains<br>
+      <em>Touch the Sky</em>
+    </h1>
+    <p class="hero-subtitle">
+      Three exclusive residencies nestled along the pristine banks of the Neelum River —
+      your gateway to one of Pakistan's most breathtaking landscapes.
+    </p>
+    <div class="hero-cta">
+      <a href="#properties" class="btn-primary">Explore Properties</a>
+      <a href="#valley" class="btn-outline">Discover the Valley</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- INTRO BAND -->
+<div class="intro-band">
+  <div class="intro-stat">
+    <div class="num">3</div>
+    <div class="label">Residencies</div>
+  </div>
+  <div class="intro-divider"></div>
+  <div class="intro-stat">
+    <div class="num">2</div>
+    <div class="label">Destinations</div>
+  </div>
+  <div class="intro-divider"></div>
+  <div class="intro-stat">
+    <div class="num">∞</div>
+    <div class="label">Memories Made</div>
+  </div>
+  <div class="intro-divider"></div>
+  <div class="intro-stat">
+    <div class="num">5★</div>
+    <div class="label">Valley Experience</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <div class="about-text">
+      <p class="about-label">Our Story</p>
+      <h2 class="section-title">Comfort <em>forged</em><br>by the mountains</h2>
+      <p>
+        Born from a deep love for Neelum Valley, our residencies were built with one vision —
+        to offer travellers an authentic yet comfortable retreat in one of Pakistan's most
+        treasured natural wonders.
+      </p>
+      <p>
+        From the lush pine-covered hills of Sharda to the tranquil riverside beauty of Keran,
+        each of our properties is thoughtfully designed to connect you with the landscape while
+        ensuring every comfort of a fine stay.
+      </p>
+      <p>
+        Our soon-to-open Keran Heights will bring an elevated perspective — literally —
+        perched above the valley with panoramic views that stretch across the Himalayan horizon.
+      </p>
+    </div>
+    <div class="about-visual">
+      <div class="about-img-frame">
+        <div class="about-img-overlay">
+          <div class="valley-icon">🏔️</div>
+          <div class="valley-caption">
+            "The valley where every sunrise<br>rewrites what beauty means"
+          </div>
+        </div>
+      </div>
+      <div class="about-accent"></div>
+      <div class="about-accent2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPERTIES -->
+<section class="properties" id="properties">
+  <div class="properties-header">
+    <p class="properties-label">Our Properties</p>
+    <h2 class="section-title" style="color:var(--forest);">Three <em>extraordinary</em><br>places to call home</h2>
+  </div>
+
+  <div class="properties-grid">
+
+    <!-- Sharda Residency -->
+    <div class="property-card">
+      <div class="property-img">
+        <div class="property-img-bg sharda-bg"></div>
+        <div class="property-img-scene">
+          <div class="scene-art">🌲🏡🌲</div>
+        </div>
+        <div class="property-badge">Open Now</div>
+      </div>
+      <div class="property-body">
+        <div class="property-location">📍 Sharda, Neelum Valley</div>
+        <h3 class="property-name">Sharda<br>Residency</h3>
+        <p class="property-desc">
+          Set amid the dense pine forests of Sharda, this residency offers a serene forest retreat
+          with the soothing sound of the Neelum River as your constant companion. The ancient town
+          of Sharda — home to the historic Sharda University ruins — provides a rich cultural
+          backdrop to your stay.
+        </p>
+        <div class="property-features">
+          <span class="feature-tag">River View</span>
+          <span class="feature-tag">Forest Setting</span>
+          <span class="feature-tag">Cozy Rooms</span>
+          <span class="feature-tag">Home Kitchen</span>
+        </div>
+        <a href="#contact" class="property-link">Enquire & Book →</a>
+      </div>
+    </div>
+
+    <!-- Keran Residency -->
+    <div class="property-card">
+      <div class="property-img">
+        <div class="property-img-bg keran-bg"></div>
+        <div class="property-img-scene">
+          <div class="scene-art">🏘️🌊🏔️</div>
+        </div>
+        <div class="property-badge">Open Now</div>
+      </div>
+      <div class="property-body">
+        <div class="property-location">📍 Keran, Neelum Valley</div>
+        <h3 class="property-name">Keran<br>Residency</h3>
+        <p class="property-desc">
+          Situated in the breathtaking village of Keran, where the Neelum River mirrors the sky
+          and the Indian-administered side of the valley stretches just across the water. Wake up
+          to panoramic mountain vistas and the sound of rushing crystal-clear waters every morning.
+        </p>
+        <div class="property-features">
+          <span class="feature-tag">Riverside</span>
+          <span class="feature-tag">Valley Views</span>
+          <span class="feature-tag">Local Cuisine</span>
+          <span class="feature-tag">Trekking Access</span>
+        </div>
+        <a href="#contact" class="property-link">Enquire & Book →</a>
+      </div>
+    </div>
+
+    <!-- Keran Heights -->
+    <div class="property-card coming-soon">
+      <div class="property-img">
+        <div class="property-img-bg heights-bg"></div>
+        <div class="property-img-scene">
+          <div class="scene-art">🌙⭐🏗️</div>
+        </div>
+        <div class="property-badge badge-coming">Coming Soon</div>
+      </div>
+      <div class="property-body">
+        <div class="property-location">📍 Keran, Neelum Valley</div>
+        <h3 class="property-name">Keran<br>Heights</h3>
+        <p class="property-desc">
+          Our most ambitious project yet — elevated high above the valley floor, Keran Heights
+          is in its final construction phase and promises an unrivalled bird's-eye perspective
+          of the entire Neelum Valley. A new benchmark for luxury mountain hospitality.
+        </p>
+        <div class="property-features">
+          <span class="feature-tag">Panoramic Views</span>
+          <span class="feature-tag">Elevated Retreat</span>
+          <span class="feature-tag">Modern Rooms</span>
+          <span class="feature-tag">Opening Soon</span>
+        </div>
+        <a href="#contact" class="property-link property-link-coming">Register Interest →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- PHOTO GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header">
+    <p class="properties-label">The Valley in Photos</p>
+    <h2 class="section-title" style="color:var(--forest);">See it to <em>believe it</em></h2>
+  </div>
+    <div class="gallery-grid">
+    <div class="gallery-item large">
+      <div class="gallery-scene" style="height:100%;background:linear-gradient(180deg,#0a1a0f 0%,#1a3a22 30%,#2d6040 55%,#3d7a50 70%,#4a9060 85%,#2d5535 100%);">
+        <svg viewBox="0 0 600 520" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+          <polygon points="0,520 100,200 180,310 280,100 380,240 460,130 560,280 600,180 600,520" fill="rgba(15,40,20,0.9)"/>
+          <polygon points="0,520 80,280 160,360 260,180 340,300 440,200 520,320 600,250 600,520" fill="rgba(20,50,28,0.95)"/>
+          <polygon points="100,200 115,230 85,230" fill="rgba(245,242,238,0.8)"/>
+          <polygon points="280,100 300,135 260,135" fill="rgba(245,242,238,0.85)"/>
+          <polygon points="460,130 482,165 438,165" fill="rgba(245,242,238,0.75)"/>
+          <path d="M0,430 Q150,410 300,425 Q450,440 600,415 L600,520 L0,520Z" fill="rgba(74,124,142,0.35)"/>
+          <path d="M0,445 Q150,430 300,440 Q450,452 600,432 L600,520 L0,520Z" fill="rgba(74,124,142,0.2)"/>
+          <!-- Trees -->
+          <g fill="rgba(20,60,25,0.9)">
+            <polygon points="30,430 38,390 46,430"/>
+            <polygon points="55,435 64,392 73,435"/>
+            <polygon points="500,425 509,383 518,425"/>
+            <polygon points="530,430 540,385 550,430"/>
+            <polygon points="560,428 570,386 580,428"/>
+          </g>
+        </svg>
+      </div>
+      <div class="gallery-caption">Neelum Valley — Azad Kashmir</div>
+    </div>
+    <div class="gallery-item tall">
+      <div class="gallery-scene" style="height:100%;background:linear-gradient(180deg,#071510 0%,#0f2a18 35%,#1a4028 65%,#2d6040 100%);">
+        <svg viewBox="0 0 300 520" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+          <polygon points="0,520 60,180 120,300 180,120 240,260 300,160 300,520" fill="rgba(15,40,20,0.9)"/>
+          <polygon points="180,120 200,158 160,158" fill="rgba(245,242,238,0.8)"/>
+          <path d="M0,400 Q75,385 150,395 Q225,407 300,388 L300,520 L0,520Z" fill="rgba(74,124,142,0.3)"/>
+          <g fill="rgba(15,55,22,0.95)">
+            <polygon points="10,420 20,370 30,420"/>
+            <polygon points="35,425 47,372 59,425"/>
+            <polygon points="60,418 73,365 86,418"/>
+            <polygon points="200,415 212,362 224,415"/>
+            <polygon points="240,420 253,367 266,420"/>
+          </g>
+          <rect x="130" y="350" width="40" height="60" rx="2" fill="rgba(180,140,90,0.7)"/>
+          <rect x="145" y="375" width="12" height="20" fill="rgba(100,70,40,0.8)"/>
+        </svg>
+      </div>
+      <div class="gallery-caption">Sharda Village</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-scene" style="height:100%;background:linear-gradient(180deg,#071218 0%,#0f2030 40%,#1a3545 70%,#2d556a 100%);">
+        <svg viewBox="0 0 300 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+          <polygon points="0,260 50,100 100,160 160,60 220,140 280,80 300,110 300,260" fill="rgba(15,35,45,0.9)"/>
+          <polygon points="160,60 178,95 142,95" fill="rgba(245,242,238,0.8)"/>
+          <path d="M0,190 Q75,175 150,185 Q225,197 300,178 L300,260 L0,260Z" fill="rgba(74,124,142,0.4)"/>
+          <path d="M0,205 Q75,195 150,200 Q225,207 300,195 L300,260 L0,260Z" fill="rgba(74,124,142,0.25)"/>
+        </svg>
+      </div>
+      <div class="gallery-caption">Keran Village</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-scene" style="height:100%;background:linear-gradient(180deg,#050e08 0%,#0f2518 40%,#1a3a25 70%,#3d7a50 100%);">
+        <svg viewBox="0 0 300 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+          <polygon points="0,260 70,90 140,180 210,70 280,150 300,100 300,260" fill="rgba(12,35,18,0.9)"/>
+          <polygon points="210,70 228,108 192,108" fill="rgba(245,242,238,0.82)"/>
+          <path d="M0,200 Q75,188 150,198 Q225,210 300,190 L300,260 L0,260Z" fill="rgba(74,124,142,0.35)"/>
+          <g fill="rgba(12,50,18,0.95)">
+            <polygon points="5,215 15,175 25,215"/>
+            <polygon points="270,210 281,168 292,210"/>
+          </g>
+        </svg>
+      </div>
+      <div class="gallery-caption">Valley River Trail</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-scene" style="height:100%;background:linear-gradient(180deg,#071510 0%,#0f2a18 30%,#1a4028 60%,#2d6040 100%);">
+        <svg viewBox="0 0 300 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+          <!-- Waterfall scene -->
+          <polygon points="0,260 80,120 160,200 240,100 300,160 300,260" fill="rgba(15,40,20,0.85)"/>
+          <path d="M148,100 Q152,130 148,160 Q145,190 150,220 Q152,235 148,260 L155,260 Q158,235 155,220 Q160,190 157,160 Q152,130 156,100Z" fill="rgba(200,230,240,0.7)"/>
+          <ellipse cx="152" cy="240" rx="20" ry="8" fill="rgba(74,124,142,0.5)"/>
+          <path d="M0,220 Q75,208 150,218 Q225,230 300,210 L300,260 L0,260Z" fill="rgba(74,124,142,0.3)"/>
+        </svg>
+      </div>
+      <div class="gallery-caption">Valley Waterfall</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-scene" style="height:100%;background:linear-gradient(180deg,#04080c 0%,#0a1520 35%,#0f2030 65%,#1a3545 100%);">
+        <svg viewBox="0 0 300 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0">
+          <!-- Starry night mountain -->
+          <circle cx="50" cy="30" r="1.5" fill="rgba(255,255,255,0.8)"/>
+          <circle cx="120" cy="20" r="1" fill="rgba(255,255,255,0.7)"/>
+          <circle cx="200" cy="35" r="1.5" fill="rgba(255,255,255,0.9)"/>
+          <circle cx="260" cy="15" r="1" fill="rgba(255,255,255,0.6)"/>
+          <circle cx="80" cy="50" r="1" fill="rgba(255,255,255,0.5)"/>
+          <circle cx="170" cy="10" r="1.2" fill="rgba(255,255,255,0.8)"/>
+          <polygon points="0,260 60,140 120,190 180,100 240,160 300,120 300,260" fill="rgba(10,28,38,0.95)"/>
+          <polygon points="180,100 200,138 160,138" fill="rgba(245,242,238,0.85)"/>
+          <path d="M0,220 Q75,208 150,218 Q225,228 300,210 L300,260 L0,260Z" fill="rgba(74,124,142,0.25)"/>
+        </svg>
+      </div>
+      <div class="gallery-caption">Mountain Views</div>
+    </div>
+  </div>
+</section>
+
+<!-- VALLEY SECTION -->
+<section class="valley-section" id="valley">
+  <div class="valley-inner">
+    <div class="valley-text">
+      <p class="about-label">The Destination</p>
+      <h2 class="section-title">Discover<br><em>Neelum Valley</em></h2>
+      <p>
+        Stretching over 240 kilometres through Azad Kashmir, Neelum Valley is a crown jewel
+        of Pakistan's natural heritage. Carved by the legendary Neelum River and flanked by
+        towering Himalayan peaks, this valley is a mosaic of glacial lakes, dense forests,
+        cascading waterfalls, and alpine meadows.
+      </p>
+      <p>
+        The valley takes its name — "Neelum" meaning sapphire — from the brilliant blue-green
+        hues of its river. Whether you're an adventure seeker, a nature lover, or simply in
+        search of peace, Neelum Valley delivers in every season.
+      </p>
+    </div>
+    <div class="valley-highlights">
+      <div class="valley-highlight">
+        <div class="v-icon">🌊</div>
+        <h4>Neelum River</h4>
+        <p>Crystal-clear glacial waters flowing alongside ancient mountain trails</p>
+      </div>
+      <div class="valley-highlight">
+        <div class="v-icon">🌿</div>
+        <h4>Pine Forests</h4>
+        <p>Dense deodar cedar and pine forests draped in mist and birdsong</p>
+      </div>
+      <div class="valley-highlight">
+        <div class="v-icon">🏔️</div>
+        <h4>Mountain Treks</h4>
+        <p>Dozens of trails leading to glaciers, passes, and hidden meadows</p>
+      </div>
+      <div class="valley-highlight">
+        <div class="v-icon">🦅</div>
+        <h4>Wildlife</h4>
+        <p>Snow leopards, Himalayan bears, and rare bird species in their habitat</p>
+      </div>
+      <div class="valley-highlight">
+        <div class="v-icon">🏛️</div>
+        <h4>Sharda Ruins</h4>
+        <p>Ancient university ruins dating back over a thousand years</p>
+      </div>
+      <div class="valley-highlight">
+        <div class="v-icon">🌸</div>
+        <h4>Seasonal Beauty</h4>
+        <p>Wildflower springs, lush summers, golden autumns, snowy winters</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING CTA -->
+<section class="booking-cta" id="booking">
+  <h2 class="section-title">Ready to <em>escape</em>?</h2>
+  <p>Check availability at our Sharda or Keran Residency — or register interest in Keran Heights</p>
+  <div class="booking-form-inline">
+    <input type="text" placeholder="Your Name" />
+    <select>
+      <option>Sharda Residency</option>
+      <option>Keran Residency</option>
+      <option>Keran Heights (Coming Soon)</option>
+    </select>
+    <input type="text" placeholder="Your Dates" />
+    <button class="btn-primary" onclick="handleBooking()">Enquire</button>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <p class="about-label" style="text-align:center">Get In Touch</p>
+    <h2 class="section-title" style="text-align:center;color:var(--forest)">We'd love to<br><em>welcome you</em></h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <h4>Phone & WhatsApp</h4>
+        <p>Reach us anytime for bookings and enquiries.</p>
+        <p style="margin-top:0.6rem">
+          <a href="tel:+923334671205">+92 333 4671205</a>&nbsp;
+          <a href="https://wa.me/923334671205" target="_blank" style="font-size:0.78rem;color:var(--sage)">💬 WhatsApp</a>
+        </p>
+        <p style="margin-top:0.5rem">
+          <a href="tel:+923558333077">+92 355 8333077</a>&nbsp;
+          <a href="https://wa.me/923558333077" target="_blank" style="font-size:0.78rem;color:var(--sage)">💬 WhatsApp</a>
+        </p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📧</div>
+        <h4>Email Us</h4>
+        <p>We respond within 24 hours for all enquiries.<br><a href="mailto:visitneelum@gmail.com">visitneelum@gmail.com</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <h4>Find Us</h4>
+        <p>Sharda & Keran,<br>Neelum Valley, Azad Kashmir, Pakistan</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="nav-logo">Visit <span>Neelum</span></span>
+    <p>Three unique residencies offering an authentic Neelum Valley experience — from the forests of Sharda to the riverside beauty of Keran.</p>
+  </div>
+  <div>
+    <h5>Properties</h5>
+    <ul>
+      <li><a href="#properties">Sharda Residency</a></li>
+      <li><a href="#properties">Keran Residency</a></li>
+      <li><a href="#properties">Keran Heights</a></li>
+    </ul>
+  </div>
+  <div>
+    <h5>Explore</h5>
+    <ul>
+      <li><a href="#valley">Neelum Valley</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+  <div>
+    <h5>Visit</h5>
+    <ul>
+      <li><a href="#">Sharda, AJK</a></li>
+      <li><a href="#">Keran, AJK</a></li>
+      <li><a href="#">Directions</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2025 Visit Neelum. All rights reserved.</p>
+  <p>Made with ❤️ for the mountains</p>
+</div>
+
+<script>
+// Generate stars
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%; top:${Math.random()*70}%;
+    --d:${2 + Math.random()*4}s; --o:${0.2 + Math.random()*0.8};
+    animation-delay:${Math.random()*4}s;
+  `;
+  starsEl.appendChild(s);
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.property-card, .valley-highlight, .contact-card, .about').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+  observer.observe(el);
+});
+
+// Booking handler
+function handleBooking() {
+  const name = document.querySelector('.booking-form-inline input').value;
+  const property = document.querySelector('.booking-form-inline select').value;
+  if (name) {
+    alert(`Thank you, ${name}! We've received your enquiry for ${property}. We'll be in touch shortly.`);
+  } else {
+    alert('Please enter your name to continue.');
+  }
+}
+</script>
+</body>
+</html>
